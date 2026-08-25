@@ -1,0 +1,45 @@
+data:
+  path: "data/student_data.csv"
+  target_column: "dropout"
+  test_size: 0.2
+  random_state: 42
+
+features:
+  numeric:
+    [
+      "age",
+      "attendance_rate",
+      "gpa",
+      "study_hours_per_week",
+      "assignments_submitted_pct",
+      "prior_failures",
+    ]
+  categorical:
+    [
+      "gender",
+      "family_income_band",
+      "parental_education",
+      "employment_status",
+      "internet_access",
+    ]
+
+smote:
+  sampling_strategy: "auto"
+  k_neighbors: 5
+
+models:
+  logistic_regression:
+    C: [0.01, 0.1, 1, 10]
+    penalty: ["l2"]
+  random_forest:
+    n_estimators: [100, 200, 300]
+    max_depth: [10, 20, null]
+  xgboost:
+    n_estimators: [100, 200]
+    max_depth: [4, 6, 8]
+    learning_rate: [0.01, 0.1, 0.3]
+
+api:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
